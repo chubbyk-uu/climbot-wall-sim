@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "type": "authorized_local_storage_cleanup",
+  "date": "2026-11-04",
+  "status": "complete",
+  "source_commit_before_cleanup": "e935d6dc5e4c7810d9d683375d44b28ca258d646",
+  "scope": "Exact A+B candidate inventory approved by user; no Git-tracked files, current asset targets, calibration, shared runtimes, workspace build/install or presentation materials deleted.",
+  "deleted_file_entries": 36337,
+  "deleted_unique_inodes": 34242,
+  "deleted_logical_bytes": 53727973662,
+  "deleted_unique_file_allocated_bytes": 52804227072,
+  "categories": {
+    "legacy_wall_assets": {
+      "file_entries": 723,
+      "logical_bytes": 2408924749,
+      "unique_allocated_bytes": 1958096896
+    },
+    "capture_images_and_rendered_samples": {
+      "file_entries": 14343,
+      "logical_bytes": 11983550969,
+      "unique_allocated_bytes": 12012679168
+    },
+    "historical_generated_geometry": {
+      "file_entries": 5021,
+      "logical_bytes": 800205994,
+      "unique_allocated_bytes": 736374784
+    },
+    "telemetry_and_logs": {
+      "file_entries": 2215,
+      "logical_bytes": 5956501580,
+      "unique_allocated_bytes": 5961994240
+    },
+    "experiment_recordings": {
+      "file_entries": 11,
+      "logical_bytes": 244479626,
+      "unique_allocated_bytes": 244506624
+    },
+    "workspace_logs_cache": {
+      "file_entries": 8615,
+      "logical_bytes": 878891725,
+      "unique_allocated_bytes": 892690432
+    },
+    "binary_physics_traces": {
+      "file_entries": 54,
+      "logical_bytes": 2092924320,
+      "unique_allocated_bytes": 2093080576
+    },
+    "derived_images_mosaics": {
+      "file_entries": 4293,
+      "logical_bytes": 24945501449,
+      "unique_allocated_bytes": 24954298368
+    },
+    "numeric_arrays": {
+      "file_entries": 249,
+      "logical_bytes": 402661358,
+      "unique_allocated_bytes": 386707456
+    },
+    "sensor_bags": {
+      "file_entries": 27,
+      "logical_bytes": 748829023,
+      "unique_allocated_bytes": 748892160
+    },
+    "historical_generated_assets": {
+      "file_entries": 784,
+      "logical_bytes": 2616629232,
+      "unique_allocated_bytes": 2166018048
+    },
+    "download_cache": {
+      "file_entries": 2,
+      "logical_bytes": 648873637,
+      "unique_allocated_bytes": 648888320
+    }
+  },
+  "groups": {
+    "A_recomputable": {
+      "file_entries": 19687,
+      "logical_bytes": 32701688144,
+      "file_blocks_reclaimable_bytes": 31743074304,
+      "blocks_with_retained_or_unseen_hardlinks_bytes": 0
+    },
+    "B_recapturable": {
+      "file_entries": 16650,
+      "logical_bytes": 21026285518,
+      "file_blocks_reclaimable_bytes": 21061152768,
+      "blocks_with_retained_or_unseen_hardlinks_bytes": 0
+    },
+    "A_plus_B": {
+      "file_entries": 36337,
+      "logical_bytes": 53727973662,
+      "file_blocks_reclaimable_bytes": 52804227072,
+      "blocks_with_retained_or_unseen_hardlinks_bytes": 0
+    }
+  },
+  "protected": {
+    "entries_verified": 75931,
+    "unique_regular_file_sha256_verified": 74845,
+    "hash_failures": 0,
+    "selected_paths_missing_at_cleanup_completion": 36337,
+    "retired_recipe_copies_saved": 3,
+    "affected_roots_with_independent_marker": 79,
+    "original_producer_manifests_rewritten": false
+  },
+  "storage": {
+    "method": "Allocated file blocks (st_blocks*512), deduplicated by device/inode; no symlink following. Snapshots include local audit files at measurement time.",
+    "before_allocated_bytes_by_root": {
+      "${PROJECT_ROOT}": 6923812864,
+      "${CLIMBOT_DATA_ROOT}": 52511834112,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix": 22491136,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix-ccd": 20955136,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix-ccd-config-failed": 13172736,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix-ccd-headers-failed": 16236544,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix-ccd-link-failed": 17936384,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix-ccd-wrong-box-cyl": 20955136,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix-verified": 20291584,
+      "${HOME}/opt/climbot-ode-0.16.2-upstream-ab": 20221952,
+      "${HOME}/opt/climbot-ode-0.16.2-upstream-control": 20254720,
+      "${HOME}/opt/agv-mesa-25.2.8": 588914688,
+      "${HOME}/.cache/climbot": 648900608
+    },
+    "after_allocated_bytes_by_root": {
+      "${PROJECT_ROOT}": 2350977024,
+      "${CLIMBOT_DATA_ROOT}": 4941475840,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix": 22491136,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix-ccd": 20955136,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix-ccd-config-failed": 13172736,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix-ccd-headers-failed": 16236544,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix-ccd-link-failed": 17936384,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix-ccd-wrong-box-cyl": 20955136,
+      "${HOME}/opt/climbot-ode-0.16.2-hashfix-verified": 20291584,
+      "${HOME}/opt/climbot-ode-0.16.2-upstream-ab": 20221952,
+      "${HOME}/opt/climbot-ode-0.16.2-upstream-control": 20254720,
+      "${HOME}/opt/agv-mesa-25.2.8": 588914688,
+      "${HOME}/.cache/climbot": 16384
+    },
+    "net_scanned_root_allocated_reduction_bytes": 52792078336,
+    "filesystem_free_increase_bytes": 52798844928,
+    "filesystem_free_delta_note": "May include unrelated concurrent filesystem writes; WSL VHDX was not compacted."
+  },
+  "validation": {
+    "full_suite": {
+      "executor": "parallel",
+      "parallel_workers": 8,
+      "test_count": 1996,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 91,
+      "colcon_test_exit_code": 0,
+      "test_result_exit_code": 0,
+      "log": "/tmp/climbot_cleanup_full_j8_20261104.log",
+      "summary_log": "/tmp/climbot_cleanup_full_j8_20261104_summary.log"
+    },
+    "dependencies": {
+      "status": "passed",
+      "texture_manifest_count": 3,
+      "texture_blocks_per_manifest": 320,
+      "geometry_cache_count": 2,
+      "geometry_files_verified": 566,
+      "private_ode_manifest_and_library": "passed",
+      "calibration_npz_count": 2,
+      "new_gui_or_capture_launched": false
+    },
+    "documentation": {
+      "markdown_files_checked": 198,
+      "local_links_checked": 1070,
+      "link_errors": 0,
+      "public_summary_matches_local_receipt": true,
+      "git_diff_check": "passed",
+      "log": "/tmp/climbot_cleanup_document_checks_20261104.log"
+    }
+  },
+  "local_receipts": {
+    "directory": "${CLIMBOT_DATA_ROOT}/cleanup_on_demand_20261104",
+    "receipt_sha256": "ae7e77860384786c89d06bc053aa1146951306915f8458c848f5633210149623",
+    "deleted_inventory_gzip_sha256": "f4e9d46913f6db2a292ff7319c96347dbdbc2647a64be222ca30ce1bf3a70435",
+    "protected_inventory_gzip_sha256": "eba9e321e9b2f837f92708717502387b3a40fe8709218ef1e568b0b6f9ad8f40",
+    "candidate_plan_sha256": "385ab5f01a0f0fe0eea8170f3bb3f79a06d13271a2dbc72ece942862164d01ca"
+  },
+  "limitations": [
+    "Historical images, sensor bags, per-step telemetry, mosaics, manual crops and experiment recordings in the approved inventory are no longer directly reviewable.",
+    "Recipes and hashes do not restore original data; new simulations may produce different noise, timing or transient behavior.",
+    "Existing Git archival branches are retained but are not verified as complete backups of deleted attachments.",
+    "The receipt describes cleanup completion; subsequent tests generate new logs and caches."
+  ]
+}

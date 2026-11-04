@@ -1,10 +1,13 @@
 # 验收矩阵
 
-更新日期：2026-10-22。
+更新日期：2026-11-04。
 
 本文把项目规范的每一项要求映射到可复查证据。它不另立指标；
 [PROJECT_GUIDE.md](../PROJECT_GUIDE.md) 仍是要求的唯一来源，
 [results/README.md](../results/README.md) 仍是正式实验批次与口径的唯一索引。
+
+11-04 已按授权清理历史照片、录包、时序与大图；“通过”描述当时冻结试验，报告数值不改写。
+原次实验的逐帧复核不再完整可用，后续须按需重采；范围见[数据保留](DATA_RETENTION.md)。
 
 本文中的 `§N` 沿用带编号的完整规范
 [PROJECT_GUIDE_2026-08-27.md](archive/specifications/PROJECT_GUIDE_2026-08-27.md)：

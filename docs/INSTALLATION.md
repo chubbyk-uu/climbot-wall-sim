@@ -25,7 +25,7 @@
 
 本机运行验收在 WSL2/NVIDIA 上完成；原生 Linux 使用独立的 native 启动路径，不能把本机
 长任务结果当作原生 Linux 的验收。无窗口仿真可用 `headless:=true`，离线处理与 CPU 拼接则
-不需要图形环境。当前墙面 DDS 放在数据根 `assets/`，旧参考贴图保留在 `textures/`，均不随 Git 分发；视觉任务按
+不需要图形环境。当前墙面 DDS 从数据根 `assets/` 加载；旧 `textures/` 贴图已于 11-04 清理，均不随 Git 分发；视觉任务按
 [从源码生成资产](#4-从源码生成资产) 生成。
 
 采集、预处理与拼接的大文件不进入仓库。默认写入**记录器所在主机**当前用户的
@@ -200,7 +200,7 @@ python3 tools/create_diagnostic_wall.py \
 
 新版采用 250 mm 裁块、50 mm 重叠、16 mm 羽化、1 m 局部来源排除，以及四个直角旋转和
 镜像组合（D4 八方向）；变换在离线烘焙时确定，同一物理位置在不同照片中保持一致。
-参数和适用范围见[当前协议](WALL_TEXTURE_PROTOCOL_CURRENT.md)，历史失败试验仍保留。
+参数和适用范围见[当前协议](WALL_TEXTURE_PROTOCOL_CURRENT.md)，历史失败试验报告与配方保留，附件状态见[数据保留](DATA_RETENTION.md)。
 独立种子、整墙验证与适用范围见[墙面资产说明](WALL_TEXTURE_PLAN.md)，不在安装步骤重复历史性能数值。
 
 采集入口 `coverage_mission.launch.py` 默认加载
@@ -208,7 +208,7 @@ python3 tools/create_diagnostic_wall.py \
 未设置数据根时使用 `$HOME/climbot_data`。缺少资产会报错，须先运行上述生成命令。
 显式 `wall_texture:=<清单路径>` 可选择其他资产；`wall_texture:=''` 可使用纯色墙。
 单独运行 `climbot_wall.launch.py` 或规划预览 `coverage_sim.launch.py` 仍默认纯色墙。
-旧 `textures/wall_025`／`wall_diagnostic_025` 仅用于历史数据复查，不用于新任务默认值。
+旧 `textures/wall_025`／`wall_diagnostic_025` 已清理；历史复查须按冻结版本和清理回执中的配置副本重新生成。
 生成资产和下载缓存不提交 Git。
 
 ### 可选：安装 CUDA 拼接后端

@@ -1,6 +1,7 @@
 build/
 install/
 log/
+.pytest_cache/
 
 *.bag
 *.db3
