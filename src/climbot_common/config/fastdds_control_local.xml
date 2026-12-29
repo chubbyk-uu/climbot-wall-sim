@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright 2026 jerry. Licensed under the Apache License, Version 2.0.
+<!-- Copyright 2026 jerry. Licensed under the GNU General Public License v3.0 or later.
      Local control participants use only loopback UDP. RMW's LOCALHOST mode
      appends a stock SHM transport, so pair this with ROS_LOCALHOST_ONLY=0 and
      ROS_AUTOMATIC_DISCOVERY_RANGE=SYSTEM_DEFAULT. The explicit locators and
