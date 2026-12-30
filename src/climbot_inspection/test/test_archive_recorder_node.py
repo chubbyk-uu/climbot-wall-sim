@@ -87,7 +87,7 @@ class TestArchiveRecorderNode(unittest.TestCase):
             ExecutionReference, '/control/execution_reference', qos)
         self.status = []
         self.status_event = Event()
-        self.node.create_subscription(
+        self.status_subscription = self.node.create_subscription(
             InspectionArchiveStatus, '/inspection/archive/status', self._on_status, qos)
         self.prepare = self.node.create_client(
             PrepareInspectionArchive, '/inspection/archive/prepare')
@@ -132,7 +132,18 @@ class TestArchiveRecorderNode(unittest.TestCase):
         task.waypoints = [first, second]
         return task
 
-    def _reference(self, length=0.10):
+    def _wait_for_discovery(self):
+        publishers = (self.references, self.images, self.infos, self.metadata)
+        deadline = time.monotonic() + 5.0
+        while time.monotonic() < deadline:
+            if (all(pub.get_subscription_count() for pub in publishers) and
+                    self.status_subscription.get_publisher_count()):
+                return
+            time.sleep(0.02)
+        self.fail('Archive recorder topics did not match the test endpoints')
+
+    def _reference(self, run_id, length, expected_images):
+        self._wait_for_discovery()
         reference = ExecutionReference()
         reference.task_id = 'g4-node-test'
         reference.revision = 3
@@ -143,6 +154,19 @@ class TestArchiveRecorderNode(unittest.TestCase):
         reference.inspection_enabled = True
         self.references.publish(reference)
 
+        # DDS does not order the reference, image and metadata across topics.
+        # Only the recorder's status reflects the accepted plan for this run.
+        deadline = time.monotonic() + 3.0
+        while time.monotonic() < deadline:
+            self.status_event.clear()
+            status = self.status[-1] if self.status else None
+            if status is not None and status.run_id == run_id:
+                self.assertNotEqual(status.state, InspectionArchiveStatus.FAILED, status.message)
+                if status.expected_images == expected_images:
+                    return
+            self.status_event.wait(max(0.0, deadline - time.monotonic()))
+        self.fail(f'No frozen SCAN plan for run {run_id} with {expected_images} images')
+
     def _call(self, client, request, timeout=5.0):
         future = client.call_async(request)
         deadline = time.monotonic() + timeout
@@ -151,7 +175,7 @@ class TestArchiveRecorderNode(unittest.TestCase):
         self.assertTrue(future.done(), 'archive service did not answer')
         return future.result()
 
-    def _publish_capture(self, stamp, trigger_index, target=0.0, actual=0.0):
+    def _publish_capture(self, stamp, trigger_index, target=0.0, actual=0.0, reference_end=0.25):
         image = Image()
         image.header.stamp = stamp
         image.header.frame_id = 'inspection_camera_optical_frame'
@@ -177,7 +201,7 @@ class TestArchiveRecorderNode(unittest.TestCase):
         capture.target_along_track = target
         capture.actual_along_track = actual
         capture.camera_pose.pose.orientation.w = 1.0
-        capture.reference_end.x = 0.25
+        capture.reference_end.x = reference_end
         self.images.publish(image)
         self.infos.publish(info)
         self.metadata.publish(capture)
@@ -200,38 +224,8 @@ class TestArchiveRecorderNode(unittest.TestCase):
         directory = Path(prepared.task_directory)
         self.assertTrue(directory.is_dir())
 
-        # Give all three subscriptions time to discover before the one-shot
-        # test frame is published.
-        time.sleep(0.30)
-        self._reference()
-        stamp = Time(sec=10, nanosec=25)
-        image = Image()
-        image.header.stamp = stamp
-        image.header.frame_id = 'inspection_camera_optical_frame'
-        image.width = 8
-        image.height = 6
-        image.encoding = 'mono8'
-        image.step = 8
-        image.data = list(range(48))
-        info = CameraInfo()
-        info.header = image.header
-        info.width = image.width
-        info.height = image.height
-        info.distortion_model = 'plumb_bob'
-        info.k[0] = 10.0
-        info.k[4] = 10.0
-        info.k[8] = 1.0
-        capture = InspectionCapture()
-        capture.header = image.header
-        capture.task_id = 'g4-node-test'
-        capture.revision = 3
-        capture.segment_index = 0
-        capture.trigger_index = 0
-        capture.camera_pose.pose.orientation.w = 1.0
-        capture.reference_end.x = 0.25
-        self.images.publish(image)
-        self.infos.publish(info)
-        self.metadata.publish(capture)
+        self._reference(prepared.run_id, length=0.10, expected_images=1)
+        self._publish_capture(Time(sec=10, nanosec=25), 0, reference_end=0.10)
 
         deadline = time.monotonic() + 5.0
         while (not self.status or self.status[-1].saved_images != 1) and \
@@ -319,17 +313,10 @@ class TestArchiveRecorderNode(unittest.TestCase):
         self.assertTrue(prepared.success, prepared.message)
         self.assertEqual(prepared.expected_images, 1)
 
-        time.sleep(0.30)
         # The nominal 0.10 m task needs one frame, but this frozen reference
         # is 0.25 m and contractually needs two.  The recorder must follow the
         # frozen reference, not nominal waypoints.
-        self._reference(length=0.25)
-        deadline = time.monotonic() + 3.0
-        while (not self.status or self.status[-1].expected_images != 2) and \
-                time.monotonic() < deadline:
-            time.sleep(0.02)
-        self.assertTrue(self.status, 'frozen reference was not observed')
-        self.assertEqual(self.status[-1].expected_images, 2)
+        self._reference(prepared.run_id, length=0.25, expected_images=2)
         for trigger_index in range(2):
             stamp = Time(sec=20 + trigger_index, nanosec=0)
             image = Image()
@@ -395,14 +382,7 @@ class TestArchiveRecorderNode(unittest.TestCase):
         request.output_root = str(ARCHIVE_ROOT)
         prepared = self._call(self.prepare, request)
         self.assertTrue(prepared.success, prepared.message)
-        time.sleep(0.30)
-        self._reference(length=0.25)
-        deadline = time.monotonic() + 3.0
-        while (not self.status or self.status[-1].expected_images != 2) and \
-                time.monotonic() < deadline:
-            time.sleep(0.02)
-        self.assertTrue(self.status)
-        self.assertEqual(self.status[-1].expected_images, 2)
+        self._reference(prepared.run_id, length=0.25, expected_images=2)
 
         finish = FinalizeInspectionArchive.Request()
         finish.run_id = prepared.run_id
@@ -423,7 +403,7 @@ class TestArchiveRecorderNode(unittest.TestCase):
         request.output_root = str(ARCHIVE_ROOT)
         prepared = self._call(self.prepare, request)
         self.assertTrue(prepared.success, prepared.message)
-        time.sleep(0.30)
+        self._wait_for_discovery()
         image = Image()
         image.header.stamp = Time(sec=70)
         image.header.frame_id = 'inspection_camera_optical_frame'
@@ -451,13 +431,7 @@ class TestArchiveRecorderNode(unittest.TestCase):
         request.output_root = str(ARCHIVE_ROOT)
         prepared = self._call(self.prepare, request)
         self.assertTrue(prepared.success, prepared.message)
-        time.sleep(0.30)
-        self._reference(length=0.25)
-        deadline = time.monotonic() + 3.0
-        while (not self.status or self.status[-1].expected_images != 2) and \
-                time.monotonic() < deadline:
-            time.sleep(0.02)
-        self.assertEqual(self.status[-1].expected_images, 2)
+        self._reference(prepared.run_id, length=0.25, expected_images=2)
         self._publish_capture(Time(sec=80), 0, target=0.0, actual=0.0)
         self._publish_capture(Time(sec=81), 1, target=0.23, actual=0.23)
         deadline = time.monotonic() + 3.0

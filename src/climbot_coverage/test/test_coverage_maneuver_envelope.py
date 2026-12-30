@@ -76,6 +76,7 @@ def generate_test_description():
 
 
 class TestCoverageManeuverEnvelope(unittest.TestCase):
+
     def setUp(self):
         rclpy.init()
         self.node = rclpy.create_node('coverage_maneuver_envelope_test')

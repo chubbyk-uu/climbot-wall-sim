@@ -209,7 +209,9 @@ if(BUILD_TESTING)
   ament_add_pytest_test(test_calibration_target test/test_calibration_target.py)
   ament_add_pytest_test(test_gui_observer_shutdown test/test_gui_observer_shutdown.py)
   ament_add_pytest_test(test_native_clock_observer test/test_native_clock_observer.py)
-  ament_add_pytest_test(test_vacuum_assets test/test_vacuum_assets.py)
+  # This suite repeatedly builds complete SDF/URDF models and contact meshes.
+  # Shared CI runners can exceed ament's 60 s default under the eight-worker run.
+  ament_add_pytest_test(test_vacuum_assets test/test_vacuum_assets.py TIMEOUT 180)
   ament_add_pytest_test(test_vacuum_native test/test_vacuum_native.py TIMEOUT 90)
   ament_add_pytest_test(test_vacuum_bridge test/test_vacuum_bridge.py TIMEOUT 120
     ENV ROS_DOMAIN_ID=96)

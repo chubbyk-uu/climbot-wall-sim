@@ -176,6 +176,7 @@ def _transport(monkeypatch, on_subscribe):
     removed = []
 
     class Node:
+
         def subscribe(self, kind, topic, callback):
             on_subscribe(callback)
             return True

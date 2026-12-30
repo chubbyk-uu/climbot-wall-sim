@@ -30,7 +30,7 @@ from climbot_interfaces.srv import (
     PrepareInspectionArchive,
     StartCoverage,
 )
-from geometry_msgs.msg import Point32, Pose
+from geometry_msgs.msg import Point32, Pose, Twist
 import launch
 import launch_ros.actions
 import launch_testing.actions
@@ -181,6 +181,9 @@ class TestCoverageManagerArchive(unittest.TestCase):
             InspectionArchiveStatus, '/inspection/archive/status', self.status_qos)
         self.node.create_subscription(
             CoverageStatus, '/coverage/manager_status', self._on_status, self.status_qos)
+        tracker_tick = Event()
+        self.node.create_subscription(
+            Twist, '/control/cmd_vel', lambda _: tracker_tick.set(), reliable)
         self.recorder_callbacks = ReentrantCallbackGroup()
         self.node.create_service(
             PrepareInspectionArchive, '/inspection/archive/prepare', self._prepare,
@@ -225,6 +228,9 @@ class TestCoverageManagerArchive(unittest.TestCase):
         # Action / archive clients. Successful starts below additionally wait
         # for their explicit pre-dispatch readiness refusals to disappear.
         self.assertTrue(self.execute.wait_for_server(timeout_sec=15.0))
+        # Our /clock can arrive before the tracker's. Its first idle command
+        # proves its ROS timer has ticked, so a segment cannot start at time 0.
+        self.assertTrue(tracker_tick.wait(10.0), 'no control tick from the tracker')
 
     def tearDown(self):
         self.stop.set()
